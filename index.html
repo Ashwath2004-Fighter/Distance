@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Ultrasonic Distance Monitor</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      font-family: system-ui, Arial, sans-serif;
+      background: #f4f6f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .card {
+      background: white;
+      padding: 30px 50px;
+      border-radius: 16px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+    h1 {
+      font-size: 24px;
+      margin-bottom: 10px;
+      color: #333;
+    }
+    #distance {
+      font-size: 60px;
+      font-weight: bold;
+      color: #2563eb;
+    }
+    .unit {
+      font-size: 22px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Ultrasonic Distance</h1>
+    <div id="distance">--</div>
+    <div class="unit">cm</div>
+  </div>
+
+  <!-- Firebase v9 -->
+  <script type="module">
+    // Replace with your Firebase config
+    const firebaseConfig = {
+      apiKey: "AIza....", // (Optional, can leave blank)
+      authDomain: "ultrasonic-esp8266-2e29c.firebaseapp.com",
+      databaseURL: "https://ultrasonic-esp8266-2e29c-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "ultrasonic-esp8266-2e29c",
+    };
+
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js";
+    import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-database.js";
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    const distanceRef = ref(db, '/Distance');
+    const distanceEl = document.getElementById('distance');
+
+    onValue(distanceRef, (snapshot) => {
+      const val = snapshot.val();
+      distanceEl.textContent = val !== null ? val : "--";
+    });
+  </script>
+</body>
+</html>
